@@ -1,18 +1,17 @@
 class Solution {
     public String resultingString(String s) {
         char[] arr = s.toCharArray();
-        int top = -1; // Points to the top of our simulated stack
+        int top = -1;
 
         for (int i = 0; i < arr.length; i++) {
             char curr = arr[i];
             if (top >= 0 && isConsecutive(arr[top], curr)) {
-                top--; // Pop the top element
+                top--; 
             } else {
-                arr[++top] = curr; // Push curr onto the top
+                arr[++top] = curr; 
             }
         }
 
-        // Build the string from index 0 up to top
         return new String(arr, 0, top + 1);
     }
 
